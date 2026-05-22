@@ -33,7 +33,7 @@ Every active lane row must record these fields:
 
 Lane ID | Branch | Worktree path | Subagent or owner | Claimed PRD | Claimed slice | Owned files | Status | Started at | Last update | Merge target | Cleanup status
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-smoke-lane-001 | lane/smoke-lane-001-worktree-live-smoke-lane | F:/Develop/frastructure-smoke-lane-001 | worker-subagent | dev-state/prd-worktree-live-smoke-lane.md | worktree-live-smoke-lane | env/tests/test-worktree-live-smoke-lane-readiness.sh, dev-state/evidence-worktree-live-smoke-lane.md | worktree_created | 2026-05-22 | 2026-05-22 | master | worktree_created
+smoke-lane-001 | lane/smoke-lane-001-worktree-live-smoke-lane | F:/Develop/frastructure-smoke-lane-001 | worker-subagent | dev-state/prd-worktree-live-smoke-lane.md | worktree-live-smoke-lane | env/tests/test-worktree-live-smoke-lane-readiness.sh, dev-state/evidence-worktree-live-smoke-lane.md | subagent_running | 2026-05-22 | 2026-05-22 | master | worktree_created
 
 ## Claim Rules
 
