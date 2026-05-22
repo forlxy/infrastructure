@@ -8,23 +8,99 @@ ENV_DIR="$(dirname "$SCRIPT_DIR")"
 FALLBACK_ROOT="$(dirname "$ENV_DIR")"
 LANE_STATE_FILE="${FRASTRUCTURE_LANE_STATE_FILE:-dev-state/worktree-state.md}"
 ACTIVE_STATUSES="claimed worktree_created subagent_running ready_to_merge merging cleanup_pending blocked"
+GIT_CONTEXT_ARGS=()
+GIT_CONTEXT_SOURCE="normal"
 
 normalize_path() {
-    printf '%s' "$1" | sed 's#\\#/#g; s#/$##' | awk '{ print tolower($0) }'
+    local value
+    value="$(printf '%s' "$1" | tr -d '\r' | sed 's#\\#/#g; s#/$##')"
+    value="$(printf '%s' "$value" | sed -E 's#^/mnt/([A-Za-z])/#\1:/#')"
+    printf '%s' "$value" | awk '{ print tolower($0) }'
 }
 
 one_line() {
     tr '\r\n' '  ' | sed -E 's/[[:space:]]+/ /g; s/^ //; s/ $//'
 }
 
+is_windows_absolute_path() {
+    [[ "$1" =~ ^[A-Za-z]:[\\/] ]]
+}
+
+convert_windows_path_for_shell() {
+    local value="$1"
+    local converted
+
+    if is_windows_absolute_path "$value" && command -v wslpath >/dev/null 2>&1; then
+        converted="$(wslpath -u "$value" 2>/dev/null || true)"
+        if [[ -n "$converted" ]]; then
+            printf '%s' "$converted"
+            return
+        fi
+    fi
+
+    printf '%s' "$value"
+}
+
+resolve_gitdir_path() {
+    local raw_gitdir="$1"
+    local base_dir="$2"
+
+    raw_gitdir="$(printf '%s' "$raw_gitdir" | tr -d '\r')"
+
+    if is_windows_absolute_path "$raw_gitdir"; then
+        convert_windows_path_for_shell "$raw_gitdir"
+    elif [[ "$raw_gitdir" == /* ]]; then
+        printf '%s' "$raw_gitdir"
+    else
+        printf '%s/%s' "$base_dir" "$raw_gitdir"
+    fi
+}
+
+configure_git_context() {
+    local normal_root
+    local raw_gitdir
+    local resolved_gitdir
+    local explicit_root
+
+    cd "$FALLBACK_ROOT"
+
+    if normal_root="$(git rev-parse --show-toplevel 2>/dev/null)"; then
+        ROOT_DIR="$(printf '%s' "$normal_root" | tr -d '\r')"
+        GIT_CONTEXT_ARGS=()
+        GIT_CONTEXT_SOURCE="normal"
+        return
+    fi
+
+    if [[ -f "$FALLBACK_ROOT/.git" ]]; then
+        raw_gitdir="$(sed -n 's/^gitdir:[[:space:]]*//p' "$FALLBACK_ROOT/.git" | tr -d '\r' | head -n 1)"
+        if [[ -n "$raw_gitdir" ]]; then
+            resolved_gitdir="$(resolve_gitdir_path "$raw_gitdir" "$FALLBACK_ROOT")"
+            if explicit_root="$(git --git-dir="$resolved_gitdir" --work-tree="$FALLBACK_ROOT" rev-parse --show-toplevel 2>/dev/null)"; then
+                ROOT_DIR="$(printf '%s' "$explicit_root" | tr -d '\r')"
+                GIT_CONTEXT_ARGS=("--git-dir=$resolved_gitdir" "--work-tree=$ROOT_DIR")
+                GIT_CONTEXT_SOURCE="explicit_gitdir"
+                return
+            fi
+        fi
+    fi
+
+    ROOT_DIR="$FALLBACK_ROOT"
+    GIT_CONTEXT_ARGS=()
+    GIT_CONTEXT_SOURCE="fallback_root"
+}
+
+run_git() {
+    git "${GIT_CONTEXT_ARGS[@]}" "$@"
+}
+
+configure_git_context
 cd "$FALLBACK_ROOT"
-ROOT_DIR="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 cd "$ROOT_DIR"
 
 set +e
-head_verify_output="$(git rev-parse --verify HEAD 2>&1)"
+head_verify_output="$(run_git rev-parse --verify HEAD 2>&1)"
 head_verify_exit_status=$?
-worktree_list_output="$(git worktree list --porcelain 2>&1)"
+worktree_list_output="$(run_git worktree list --porcelain 2>&1)"
 worktree_list_exit_status=$?
 set -e
 
@@ -84,6 +160,7 @@ if [[ -f "$LANE_STATE_FILE" ]]; then
 
     declared_active_lane_count="$(awk -F': *' '
         /^Active lane count:/ {
+            gsub(/\r/, "", $2)
             print $2
             found = 1
             exit
@@ -97,6 +174,7 @@ if [[ -f "$LANE_STATE_FILE" ]]; then
 
     maximum_active_lanes="$(awk -F': *' '
         /^Maximum active lanes:/ {
+            gsub(/\r/, "", $2)
             print $2
             found = 1
             exit
@@ -110,7 +188,7 @@ if [[ -f "$LANE_STATE_FILE" ]]; then
 
     table_counts="$(awk -F'|' '
         function trim(value) {
-            gsub(/^[ \t]+|[ \t]+$/, "", value)
+            gsub(/^[ \t\r]+|[ \t\r]+$/, "", value)
             return value
         }
         function is_active_status(value) {
@@ -165,7 +243,7 @@ if [[ -f "$LANE_STATE_FILE" ]]; then
 
     active_worktree_paths="$(awk -F'|' '
         function trim(value) {
-            gsub(/^[ \t]+|[ \t]+$/, "", value)
+            gsub(/^[ \t\r]+|[ \t\r]+$/, "", value)
             return value
         }
         function is_active_status(value) {
@@ -246,6 +324,7 @@ fi
 
 echo "worktree-lane-state-consistency: summary"
 echo "repo_root=$ROOT_DIR"
+echo "git_context_source=$GIT_CONTEXT_SOURCE"
 echo "lane_state_file=$LANE_STATE_FILE"
 echo "lane_state_file_exists=$lane_state_file_exists"
 echo "declared_active_lane_count=$declared_active_lane_count"
