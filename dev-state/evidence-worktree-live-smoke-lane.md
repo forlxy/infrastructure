@@ -45,7 +45,7 @@ $ bash env/tests/test-worktree-live-smoke-lane-readiness.sh
 PASS: lane worktree readiness verified
 worktree: F:/Develop/frastructure-smoke-lane-001
 branch: lane/smoke-lane-001-worktree-live-smoke-lane
-HEAD: 1f7826c8d7c753eb7787f127aa061b04ff8a49d3
+HEAD: 2a834be5bc23adb8d5845d07ef659ea0c574223a
 git worktree list: query ok
 exit 0
 ```
@@ -53,9 +53,25 @@ exit 0
 ```text
 $ git status --short --branch
 ## lane/smoke-lane-001-worktree-live-smoke-lane
-?? dev-state/evidence-worktree-live-smoke-lane.md
-?? env/tests/test-worktree-live-smoke-lane-readiness.sh
 exit 0
+```
+
+Lane commit:
+
+```text
+2a834be5bc23adb8d5845d07ef659ea0c574223a Add live worktree smoke lane readiness check
+```
+
+Main integration:
+
+```text
+ba853cbb2a3133137b12538b3ad22c57e8584384 merge: integrate smoke worktree lane
+```
+
+Main cleanup state:
+
+```text
+dev-state/worktree-state.md marked smoke-lane-001 as cleanup_pending after merge.
 ```
 
 ## Residual Risks
@@ -67,5 +83,5 @@ exit 0
 ## Merge Notes
 
 - Merge source branch: `lane/smoke-lane-001-worktree-live-smoke-lane`
-- Expected integration target: `master`
+- Integration target: `master`
 - Main-worktree ledger files were not edited by this slice.
