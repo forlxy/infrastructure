@@ -1069,7 +1069,7 @@ if [[ -f "$WORKTREE_STATE_DOC" ]]; then
     worktree_state_doc="$(cat "$WORKTREE_STATE_DOC")"
     assert_contains "$WORKTREE_STATE_DOC" 'dev-state/worktree-state\.md$' "Worktree state 使用固定主干状态文件路径"
     assert_contains "$worktree_state_doc" "Maximum active lanes: 2" "Worktree state 记录最多 2 个 active lanes"
-    assert_contains "$worktree_state_doc" "Active lane count: 0" "Worktree state 记录当前 active lane 数"
+    assert_contains "$worktree_state_doc" "Active lane count: [0-2]" "Worktree state 记录当前 active lane 数不超过容量"
     assert_contains "$worktree_state_doc" "Do not start a third active lane" "Worktree state 禁止第三个并行 lane"
     assert_contains "$worktree_state_doc" 'Allowed lifecycle statuses: `claimed`, `worktree_created`, `subagent_running`, `ready_to_merge`, `merging`, `cleanup_pending`, `blocked`, `archived`' "Worktree state 固定 lifecycle status 词汇表"
     assert_contains "$worktree_state_doc" '^- `claimed`:' "Worktree state 说明 claimed 状态"
