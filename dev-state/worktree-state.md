@@ -33,7 +33,7 @@ Every active lane row must record these fields:
 
 Lane ID | Branch | Worktree path | Subagent or owner | Claimed PRD | Claimed slice | Owned files | Status | Started at | Last update | Merge target | Cleanup status
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-portability-001 | lane/portability-001-worktree-consistency-gitdir-portability | F:/Develop/frastructure-portability-001 | worker-subagent | dev-state/prd-worktree-consistency-gitdir-portability.md | worktree-consistency-gitdir-portability | env/tests/worktree-lane-state-consistency.sh,env/tests/test-worktree-lane-state-consistency-gitdir-portability.sh,dev-state/proposal-worktree-consistency-gitdir-portability.md,dev-state/evidence-worktree-consistency-gitdir-portability.md | subagent_running | 2026-05-23 | 2026-05-23 | master | worktree_created
+portability-001 | lane/portability-001-worktree-consistency-gitdir-portability | F:/Develop/frastructure-portability-001 | worker-subagent | dev-state/prd-worktree-consistency-gitdir-portability.md | worktree-consistency-gitdir-portability | env/tests/worktree-lane-state-consistency.sh,env/tests/test-worktree-lane-state-consistency-gitdir-portability.sh,dev-state/proposal-worktree-consistency-gitdir-portability.md,dev-state/evidence-worktree-consistency-gitdir-portability.md | ready_to_merge | 2026-05-23 | 2026-05-23 | master | worktree_created
 
 ## Claim Rules
 
