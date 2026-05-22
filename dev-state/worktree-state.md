@@ -6,7 +6,7 @@ This file is the main-branch recovery ledger for parallel `$dev-workflow` lanes.
 
 Maximum active lanes: 2
 
-Active lane count: 1
+Active lane count: 0
 
 Do not start a third active lane. A lane counts as active while its status is `claimed`, `worktree_created`, `subagent_running`, `ready_to_merge`, `merging`, `cleanup_pending`, or `blocked`.
 
@@ -33,7 +33,7 @@ Every active lane row must record these fields:
 
 Lane ID | Branch | Worktree path | Subagent or owner | Claimed PRD | Claimed slice | Owned files | Status | Started at | Last update | Merge target | Cleanup status
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-portability-001 | lane/portability-001-worktree-consistency-gitdir-portability | F:/Develop/frastructure-portability-001 | worker-subagent | dev-state/prd-worktree-consistency-gitdir-portability.md | worktree-consistency-gitdir-portability | env/tests/worktree-lane-state-consistency.sh,env/tests/test-worktree-lane-state-consistency-gitdir-portability.sh,dev-state/proposal-worktree-consistency-gitdir-portability.md,dev-state/evidence-worktree-consistency-gitdir-portability.md | cleanup_pending | 2026-05-23 | 2026-05-23 | master | merge_complete_cleanup_pending
+_none_ | _none_ | _none_ | _none_ | _none_ | _none_ | _none_ | _none_ | _none_ | _none_ | _none_ | _none_
 
 ## Claim Rules
 
