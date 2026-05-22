@@ -55,6 +55,22 @@ require_line() {
     fi
 }
 
+require_fixed_line() {
+    local output="$1"
+    local expected="$2"
+    local name="$3"
+
+    if grep -qxF "$expected" <<< "$output"; then
+        echo "test-worktree-lane-state-consistency-gitdir-portability: PASS $name"
+    else
+        echo "test-worktree-lane-state-consistency-gitdir-portability: missing $name"
+        echo "test-worktree-lane-state-consistency-gitdir-portability: helper-output-begin"
+        printf '%s\n' "$output"
+        echo "test-worktree-lane-state-consistency-gitdir-portability: helper-output-end"
+        exit 1
+    fi
+}
+
 if [[ ! -f "$GIT_FILE" ]]; then
     echo "test-worktree-lane-state-consistency-gitdir-portability: missing .git file at $GIT_FILE"
     exit 1
@@ -106,7 +122,7 @@ require_line "$helper_output" '^git_worktree_count=2$' "Git worktree count"
 require_line "$helper_output" '^active_worktree_path_count=1$' "active worktree path count"
 require_line "$helper_output" '^active_worktree_missing_count=0$' "active worktree path present"
 require_line "$helper_output" '^consistency_status=ok$' "consistency status"
-require_line "$helper_output" "^worktree ${expected_worktree_path}$" "expected auxiliary worktree path"
+require_fixed_line "$helper_output" "worktree ${expected_worktree_path}" "expected auxiliary worktree path"
 require_line "$helper_output" '^worktree-lane-state-consistency: PASS ledger matches active rows and Git worktree state$' "helper PASS line"
 
 echo "test-worktree-lane-state-consistency-gitdir-portability: PASS live auxiliary worktree gitdir portability verified"

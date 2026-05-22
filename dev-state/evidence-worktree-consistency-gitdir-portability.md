@@ -18,6 +18,7 @@ Commands run:
 - `bash env/tests/worktree-lane-state-consistency.sh` before fix from `F:/Develop/frastructure-portability-001`: FAIL; Git under WSL interpreted `F:/Develop/frastructure/.git/worktrees/frastructure-portability-001` as relative to the auxiliary worktree.
 - `bash env/tests/worktree-lane-state-consistency.sh` after fix from `F:/Develop/frastructure-portability-001`: PASS; `git_context_source=explicit_gitdir`, active lane count `1`, Git worktree count `2`, active worktree path present.
 - `bash env/tests/test-worktree-lane-state-consistency-gitdir-portability.sh`: PASS; live auxiliary `.git` file contains a Windows-style `gitdir:` path and the helper reports the expected active lane facts.
+- `bash env/tests/test-worktree-lane-state-consistency-gitdir-portability.sh` after code-review fix from `F:/Develop/frastructure-portability-001`: PASS; expected worktree path assertion now uses fixed-string matching.
 - `git diff --check`: PASS.
 - `bash env/tests/test.sh`: PASS, 900 checks and 0 failures.
 
@@ -33,6 +34,7 @@ Subagent or self-review:
 - Worker subagent `Avicenna` reproduced the failure and confirmed that `wslpath` converts the Windows gitdir path to a usable WSL path.
 - Main-agent takeover implemented the fix after the worker reported no file edits.
 - Self-review checked that the change remains scoped to the helper, focused proof, and slice docs.
+- Code-review subagent `Lovelace` found one medium evidence gap for the post-cleanup zero-active-lane main proof and one low regex robustness issue in the focused proof. The regex issue was fixed by switching the expected worktree line assertion to fixed-string matching. The zero-active-lane proof will be recorded after the auxiliary worktree is removed and the ledger returns to `0` active lanes.
 
 Traceability table:
 
