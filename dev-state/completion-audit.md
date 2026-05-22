@@ -16,11 +16,11 @@ Requirement | Evidence
 --- | ---
 Use `$dev-workflow` | `dev-state/project-goal.md`, `dev-state/work-queue.md`, PRD/proposal/evidence files for each slice
 Persistent loop rule | `env/skills/workflow-orchestrator/SKILL.md`, `env/commands/auto.md`, `env/tests/test.sh`
-Next requirement per iteration | Queue rows link each verified slice to the next PRD; current next PRD is `dev-state/prd-lane-claim-latest-output-check-doc-coverage-001.md`
-Verified slices | Evidence files for command-skill coverage through the current verified slice, including `dev-state/evidence-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage.md`
-Run tests | Latest Git Bash `env/tests/test.sh`: PASS, 914 checks, 0 failures for the lane claim helper latest output-check documentation coverage negative-proof output-check documentation coverage latest negative-proof output-check documentation coverage negative-proof output-check slice
+Next requirement per iteration | Queue rows link each verified slice to the next PRD; current next PRD is `dev-state/prd-lane-claim-doccov-001-negative-proof.md`
+Verified slices | Evidence files for command-skill coverage through the current verified slice, including `dev-state/evidence-lane-claim-latest-output-check-doc-coverage-001.md`
+Run tests | Latest Git Bash `env/tests/test.sh`: PASS, 927 checks, 0 failures for the lane claim doc-coverage-001 output-check documentation coverage slice
 Intentional pending work | `dev-state/work-queue.md` has exactly one `pending` row for the next iteration; this is not a blocker or incomplete current work
-Current handoff | Next iteration must start from `dev-state/prd-lane-claim-latest-output-check-doc-coverage-001.md`
+Current handoff | Next iteration must start from `dev-state/prd-lane-claim-doccov-001-negative-proof.md`
 
 ## Verified Iterations
 
@@ -136,6 +136,7 @@ lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check |
 lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage | `dev-state/prd-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage.md` | `dev-state/evidence-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage.md` | verified
 lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof | `dev-state/prd-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof.md` | `dev-state/evidence-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof.md` | verified
 lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check | `dev-state/prd-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check.md` | `dev-state/evidence-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check.md` | verified
+lane-claim-latest-output-check-doc-coverage-001 | `dev-state/prd-lane-claim-latest-output-check-doc-coverage-001.md` | `dev-state/evidence-lane-claim-latest-output-check-doc-coverage-001.md` | verified
 
 ## Current Handoff
 
@@ -144,18 +145,18 @@ Status: `handoff_ready`.
 The persistent-loop goal is not marked complete. The current iteration is complete, and the next iteration is intentionally queued as pending.
 
 Next PRD:
-- `dev-state/prd-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage.md`
+- `dev-state/prd-lane-claim-doccov-001-negative-proof.md`
 
 Queue expectation:
 - Exactly one row in `dev-state/work-queue.md` has status `pending`.
-- That row points to `dev-state/prd-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage.md`.
-- That row reserves `dev-state/evidence-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage.md`.
+- That row points to `dev-state/prd-lane-claim-doccov-001-negative-proof.md`.
+- That row reserves `dev-state/evidence-lane-claim-doccov-001-negative-proof.md`.
 
 ## Verification Evidence
 
-- Current snapshot for `lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check`: focused output-contract checker PASS; normal suite PASS with 687 checks and 0 failures; queue negative proof PASS with expected temporary broken-copy failures; lane-state consistency PASS; exactly one pending queue row remains for `dev-state/prd-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage.md`.
-- Git/worktree snapshot: `git worktree list --porcelain` shows only `F:/Develop/frastructure` on unborn `master`; `git rev-parse --verify HEAD` still fails with `fatal: Needed a single revision`, so live Git worktree creation remains intentionally blocked.
-- Current handoff evidence: `dev-state/evidence-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check.md`; next PRD/evidence pair is `dev-state/prd-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage.md` / `dev-state/evidence-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage.md`.
+- Current snapshot for `lane-claim-latest-output-check-doc-coverage-001`: focused output-contract checker PASS; normal suite PASS with 927 checks and 0 failures; queue negative proof PASS with expected temporary broken-copy failures; lane-state consistency helper PASS; exactly one pending queue row remains for `dev-state/prd-lane-claim-doccov-001-negative-proof.md`.
+- Git/worktree snapshot: work is confined to auxiliary worktree `F:/Develop/frastructure-doc-coverage-001` on branch `lane/doc-coverage-001`; `git worktree list --porcelain` shows the main worktree plus this tracked workflow lane; no merge, worktree removal, or real lane lifecycle cleanup was performed for this slice yet.
+- Current handoff evidence: `dev-state/evidence-lane-claim-latest-output-check-doc-coverage-001.md`; next PRD/evidence pair is `dev-state/prd-lane-claim-doccov-001-negative-proof.md` / `dev-state/evidence-lane-claim-doccov-001-negative-proof.md`.
 
 - `bash env/tests/test-latest-doc-negative-proof-output-check-doc-negative-proof-output-check-doc-negative-proof-output-check.sh`: PASS after doc-coverage updates, verified newest short-path helper output contract.
 - `bash env/tests/test-latest-doc-negative-proof-output-check-doc-negative-proof-output-check-doc-negative-proof-output-check.sh`: PASS, verified newest short-path helper output contract.
