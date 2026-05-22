@@ -16,11 +16,11 @@ Requirement | Evidence
 --- | ---
 Use `$dev-workflow` | `dev-state/project-goal.md`, `dev-state/work-queue.md`, PRD/proposal/evidence files for each slice
 Persistent loop rule | `env/skills/workflow-orchestrator/SKILL.md`, `env/commands/auto.md`, `env/tests/test.sh`
-Next requirement per iteration | Queue rows link each verified slice to the next PRD; current next PRD is `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.md`
-Verified slices | Evidence files for command-skill coverage through the current verified slice, including `dev-state/evidence-lane-claim-doccov-001-output-check-doc-coverage.md`
-Run tests | Latest auxiliary-lane verification for the lane claim doc-coverage-001 output-check documentation coverage slice: focused checker PASS, normal suite PASS with 974 checks and 0 failures, queue negative proof PASS, lane-state consistency PASS, exactly one pending queue row
+Next requirement per iteration | Queue rows link each verified slice to the next PRD; current next PRD is `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof-output-check.md`
+Verified slices | Evidence files for command-skill coverage through the current verified slice, including `dev-state/evidence-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.md`
+Run tests | Latest auxiliary-lane verification for the lane claim doc-coverage-001 output-check documentation coverage negative-proof slice: focused helper PASS, normal suite PASS with 994 checks and 0 failures, queue negative proof PASS, lane-state consistency PASS, exactly one pending queue row
 Intentional pending work | `dev-state/work-queue.md` has exactly one `pending` row for the next iteration; this is not a blocker or incomplete current work
-Current handoff | Next iteration must start from `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.md`
+Current handoff | Next iteration must start from `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof-output-check.md`
 
 ## Verified Iterations
 
@@ -140,6 +140,7 @@ lane-claim-latest-output-check-doc-coverage-001 | `dev-state/prd-lane-claim-late
 lane-claim-doccov-001-negative-proof | `dev-state/prd-lane-claim-doccov-001-negative-proof.md` | `dev-state/evidence-lane-claim-doccov-001-negative-proof.md` | verified
 lane-claim-doccov-001-negative-proof-output-check | `dev-state/prd-lane-claim-doccov-001-negative-proof-output-check.md` | `dev-state/evidence-lane-claim-doccov-001-negative-proof-output-check.md` | verified
 lane-claim-doccov-001-output-check-doc-coverage | `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage.md` | `dev-state/evidence-lane-claim-doccov-001-output-check-doc-coverage.md` | verified
+lane-claim-doccov-001-output-check-doc-coverage-negative-proof | `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.md` | `dev-state/evidence-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.md` | verified
 
 ## Current Handoff
 
@@ -148,18 +149,18 @@ Status: `handoff_ready`.
 The persistent-loop goal is not marked complete. The current iteration is complete, and the next iteration is intentionally queued as pending.
 
 Next PRD:
-- `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.md`
+- `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof-output-check.md`
 
 Queue expectation:
 - Exactly one row in `dev-state/work-queue.md` has status `pending`.
-- That row points to `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.md`.
-- That row reserves `dev-state/evidence-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.md`.
+- That row points to `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof-output-check.md`.
+- That row reserves `dev-state/evidence-lane-claim-doccov-001-output-check-doc-coverage-negative-proof-output-check.md`.
 
 ## Verification Evidence
 
-- Current snapshot for `lane-claim-doccov-001-output-check-doc-coverage`: focused checker PASS, normal suite PASS with 974 checks and 0 failures, queue negative proof PASS with expected temporary broken-copy failures, lane-state consistency helper PASS after cleanup, and exactly one pending queue row remains for `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.md`.
-- Git/worktree snapshot: auxiliary worktree `F:/Develop/frastructure-doccov-001-outdoc-001` was removed, branch `lane/doccov-001-outdoc-001` was deleted, and `dev-state/worktree-state.md` records active lane count `0`.
-- Current handoff evidence: `dev-state/evidence-lane-claim-doccov-001-output-check-doc-coverage.md`; next PRD/evidence pair is `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.md` / `dev-state/evidence-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.md`.
+- Current snapshot for `lane-claim-doccov-001-output-check-doc-coverage-negative-proof`: focused helper PASS, normal suite PASS with 994 checks and 0 failures, queue negative proof PASS with expected temporary broken-copy failures, lane-state consistency helper PASS in the active auxiliary lane, and exactly one pending queue row remains for `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof-output-check.md`.
+- Git/worktree snapshot: auxiliary worktree `F:/Develop/frastructure-doccov-001-outdoc-neg-001` is active on branch `lane/doccov-001-outdoc-neg-001`; `dev-state/worktree-state.md` records the lane as `subagent_running`.
+- Current handoff evidence: `dev-state/evidence-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.md`; next PRD/evidence pair is `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof-output-check.md` / `dev-state/evidence-lane-claim-doccov-001-output-check-doc-coverage-negative-proof-output-check.md`.
 
 - `bash env/tests/test-latest-doc-negative-proof-output-check-doc-negative-proof-output-check-doc-negative-proof-output-check.sh`: PASS after doc-coverage updates, verified newest short-path helper output contract.
 - `bash env/tests/test-latest-doc-negative-proof-output-check-doc-negative-proof-output-check-doc-negative-proof-output-check.sh`: PASS, verified newest short-path helper output contract.
