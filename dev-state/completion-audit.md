@@ -16,11 +16,11 @@ Requirement | Evidence
 --- | ---
 Use `$dev-workflow` | `dev-state/project-goal.md`, `dev-state/work-queue.md`, PRD/proposal/evidence files for each slice
 Persistent loop rule | `env/skills/workflow-orchestrator/SKILL.md`, `env/commands/auto.md`, `env/tests/test.sh`
-Next requirement per iteration | Queue rows link each verified slice to the next PRD; current next PRD is `dev-state/prd-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof.md`
+Next requirement per iteration | Queue rows link each verified slice to the next PRD; current next PRD is `dev-state/prd-lane-claim-latest-output-check-doc-coverage-001.md`
 Verified slices | Evidence files for command-skill coverage through the current verified slice, including `dev-state/evidence-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage.md`
-Run tests | Latest Git Bash `env/tests/test.sh`: PASS, 786 checks, 0 failures for the lane claim helper latest output-check documentation coverage negative-proof output-check documentation coverage negative-proof output-check documentation coverage negative-proof output-check documentation coverage negative-proof output-check documentation coverage slice
+Run tests | Latest Git Bash `env/tests/test.sh`: PASS, 914 checks, 0 failures for the lane claim helper latest output-check documentation coverage negative-proof output-check documentation coverage latest negative-proof output-check documentation coverage negative-proof output-check slice
 Intentional pending work | `dev-state/work-queue.md` has exactly one `pending` row for the next iteration; this is not a blocker or incomplete current work
-Current handoff | Next iteration must start from `dev-state/prd-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof-output-check-doc-coverage-negative-proof.md`
+Current handoff | Next iteration must start from `dev-state/prd-lane-claim-latest-output-check-doc-coverage-001.md`
 
 ## Verified Iterations
 
@@ -922,3 +922,14 @@ Queue expectation:
 - Worktree state: no Git worktree was created because the repository has unborn `master` and no valid `HEAD`; active lane count is `0`.
 - Naming note: short next-PRD/evidence filenames are used to avoid local Windows path limits.
 - Next PRD: `dev-state/prd-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-latest-negative-proof-output-check-doc-coverage-negative-proof-output-check.md`.
+
+## Latest Iteration: 2026-05-23 Lane Claim Helper Latest Output Check Documentation Coverage Negative Proof Output Check Documentation Coverage Latest Negative Proof Output Check Documentation Coverage Negative Proof Output Check
+
+- Selected pending PRD: `dev-state/prd-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-latest-negative-proof-output-check-doc-coverage-negative-proof-output-check.md`.
+- Completed slice: added `env/tests/test-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-latest-negative-proof-output-check-doc-coverage-negative-proof-output-check.sh`, a focused opt-in checker that runs the newest restore-protected documentation negative-proof helper and verifies its stable summary fields plus final PASS line.
+- Evidence: `dev-state/evidence-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-latest-negative-proof-output-check-doc-coverage-negative-proof-output-check.md`.
+- Review: self-review confirmed the checker follows the existing output-contract pattern and that `env/tests/test.sh` only inspects its source.
+- Verification: focused checker passed when run serially; normal suite passed with 914 checks and 0 failures; queue negative proof passed with expected temporary broken-copy failures; lane-state consistency helper passed from the auxiliary worktree with explicit gitdir fallback; final pending-row check records exactly one pending row; no `exit_status_drift` marker remains in `dev-state/worktree-state.md`.
+- Worktree state: work was implemented in auxiliary worktree `F:\Develop\frastructure-doc-output-check-001` on branch `lane/doc-output-check-001-latest-output-check`; an accidental worker patch in the main worktree was removed before lane verification.
+- Naming note: next PRD uses the short path `dev-state/prd-lane-claim-latest-output-check-doc-coverage-001.md` to stay clear of local Windows path limits.
+- Next PRD: `dev-state/prd-lane-claim-latest-output-check-doc-coverage-001.md`.

@@ -15,13 +15,17 @@ The current iteration adds `env/tests/test-lane-claim-helper-latest-output-check
 3. The checker validates the helper's stable summary fields for exit status, expected failure match, restored match, and post-restore validation.
 4. The checker validates the helper's final PASS line.
 5. `env/tests/test.sh` asserts the checker source structure but does not run it.
-6. Verification records normal suite PASS, focused checker PASS when run serially, queue negative proof PASS, lane-state consistency PASS, current Git worktree status, expected `HEAD` failure, and exactly one pending row for the following handoff.
+6. Verification records normal suite PASS, focused checker PASS when run serially, queue negative proof PASS, lane-state consistency PASS, current Git worktree status, current `HEAD` readiness, and exactly one pending row for the following handoff.
+
+## Supersession Note
+
+Earlier generated PRDs in this recursive chain expected `git rev-parse --verify HEAD` to fail because `master` was unborn. That condition was superseded by `dev-state/prd-worktree-head-baseline-unblock.md` and the committed baseline. This slice verifies the current repository contract instead: `HEAD` is ready and live worktree/subagent lanes are permitted after a tracked main-ledger claim.
 
 ## Non-goals
 
-- Do not create the initial commit.
-- Do not create live Git worktrees while `HEAD` is unborn.
-- Do not claim or reserve a real lane in `dev-state/worktree-state.md`.
+- Do not create another initial commit.
+- Do not create live Git worktrees unless `HEAD` is ready and the lane is tracked in `dev-state/worktree-state.md`.
+- Do not create untracked or unrecorded real lane state.
 - Do not edit global skills.
 - Do not require commits unless explicit.
 
