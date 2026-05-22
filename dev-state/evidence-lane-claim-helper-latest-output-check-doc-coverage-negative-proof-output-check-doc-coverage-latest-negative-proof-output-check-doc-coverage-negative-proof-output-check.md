@@ -42,6 +42,15 @@ Superseded `HEAD` expectation | Target PRD now records that the old unborn-`HEAD
 - Reviewer high finding follow-up: `bash env/tests/test.sh | tail -n 40` was rerun after review and ended with 914 passed, 0 failed, confirming the evidence line is current.
 - Post-review audit fix follow-up: `bash env/tests/test.sh` was rerun after fixing the top-level completion audit count and passed with 914 checks, 0 failures.
 
+## Merge And Cleanup
+
+- Lane commit: `99161a2 test: add latest doc coverage output checker`.
+- Main ledger checkpoints: `be5a688` marked the lane `ready_to_merge`, `8104b00` marked it `merging`, and `f16c828` marked it `cleanup_pending`.
+- Merge commit: `933e646 merge: integrate doc output check lane`.
+- Post-merge verification on `master`: focused checker PASS, `bash env/tests/test.sh` PASS with 914 checks and 0 failures, `bash env/tests/queue-negative-proof.sh` PASS, `bash env/tests/worktree-lane-state-consistency.sh` PASS while the lane was still active, and exactly one pending queue row remained for `dev-state/prd-lane-claim-latest-output-check-doc-coverage-001.md`.
+- Cleanup: `git worktree remove F:/Develop/frastructure-doc-output-check-001` removed the auxiliary worktree; `git branch -d lane/doc-output-check-001-latest-output-check` deleted the merged lane branch.
+- Final ledger reset: `dev-state/worktree-state.md` now records `Active lane count: 0` with the `_none_` placeholder row.
+
 ## Self-Review
 
 - PASS: the checker uses the established output-contract pattern and captures helper output once.
@@ -50,6 +59,7 @@ Superseded `HEAD` expectation | Target PRD now records that the old unborn-`HEAD
 - PASS: accidental worker edits in the main worktree were removed; the implementation remains in the auxiliary lane for merge-back.
 - PASS: PRD/proposal/evidence now explicitly supersede the earlier unborn-`HEAD` verification requirement.
 - PASS: read-only code-reviewer finding on the outdated top-level `completion-audit.md` test count was fixed; audit now records the current 914 checks, 0 failures result.
+- PASS: merged lane worktree and branch cleanup completed, and the main ledger was reset to zero active lanes.
 
 ## Residual Risks
 
