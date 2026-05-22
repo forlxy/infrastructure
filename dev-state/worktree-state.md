@@ -6,7 +6,7 @@ This file is the main-branch recovery ledger for parallel `$dev-workflow` lanes.
 
 Maximum active lanes: 2
 
-Active lane count: 1
+Active lane count: 0
 
 Do not start a third active lane. A lane counts as active while its status is `claimed`, `worktree_created`, `subagent_running`, `ready_to_merge`, `merging`, `cleanup_pending`, or `blocked`.
 
@@ -33,7 +33,7 @@ Every active lane row must record these fields:
 
 Lane ID | Branch | Worktree path | Subagent or owner | Claimed PRD | Claimed slice | Owned files | Status | Started at | Last update | Merge target | Cleanup status
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-smoke-lane-001 | lane/smoke-lane-001-worktree-live-smoke-lane | F:/Develop/frastructure-smoke-lane-001 | worker-subagent | dev-state/prd-worktree-live-smoke-lane.md | worktree-live-smoke-lane | env/tests/test-worktree-live-smoke-lane-readiness.sh, dev-state/evidence-worktree-live-smoke-lane.md | cleanup_pending | 2026-05-22 | 2026-05-22 | master | merge_complete_cleanup_pending
+_none_ | _none_ | _none_ | _none_ | _none_ | _none_ | _none_ | _none_ | _none_ | _none_ | _none_ | _none_
 
 ## Claim Rules
 

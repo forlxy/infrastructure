@@ -74,14 +74,40 @@ Main cleanup state:
 dev-state/worktree-state.md marked smoke-lane-001 as cleanup_pending after merge.
 ```
 
+Cleanup completed:
+
+```text
+$ git worktree remove F:/Develop/frastructure-smoke-lane-001
+exit 0
+
+$ git branch -d lane/smoke-lane-001-worktree-live-smoke-lane
+Deleted branch lane/smoke-lane-001-worktree-live-smoke-lane (was 2a834be).
+
+$ git worktree list --porcelain
+worktree F:/Develop/frastructure
+HEAD cba400701a1504e2e9dc6f46cd6794bc8afb1e44
+branch refs/heads/master
+
+$ git branch --list 'lane/smoke-lane-001-worktree-live-smoke-lane'
+exit 0, no rows
+```
+
+Final ledger sync:
+
+```text
+dev-state/worktree-state.md active lane count returned to 0 and the active row was deleted back to the placeholder row.
+```
+
 ## Residual Risks
 
 - This smoke test proves lane identity and basic Git worktree visibility only; it does not validate main-worktree ledger cleanup or merge-back behavior.
 - The expected branch and worktree suffix are intentionally lane-specific, so this script is not a reusable generic worktree test.
 - In this PowerShell-hosted environment, `bash` resolves to WSL. The script falls back to `git.exe` when WSL Git cannot read a Git-for-Windows worktree gitdir.
+- Worktree cleanup was validated after merge, but the smoke script itself is lane-specific and cannot be rerun after the lane worktree is intentionally removed.
 
 ## Merge Notes
 
 - Merge source branch: `lane/smoke-lane-001-worktree-live-smoke-lane`
 - Integration target: `master`
-- Main-worktree ledger files were not edited by this slice.
+- The lane-branch implementation did not edit main-worktree ledger files; post-merge cleanup updated the main ledger separately.
+- Auxiliary worktree removed and lane branch deleted after merge.
