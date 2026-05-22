@@ -155,7 +155,7 @@ Queue expectation:
 ## Verification Evidence
 
 - Current snapshot for `lane-claim-latest-output-check-doc-coverage-001`: focused output-contract checker PASS; normal suite PASS with 927 checks and 0 failures; queue negative proof PASS with expected temporary broken-copy failures; lane-state consistency helper PASS; exactly one pending queue row remains for `dev-state/prd-lane-claim-doccov-001-negative-proof.md`.
-- Git/worktree snapshot: work is confined to auxiliary worktree `F:/Develop/frastructure-doc-coverage-001` on branch `lane/doc-coverage-001`; `git worktree list --porcelain` shows the main worktree plus this tracked workflow lane; no merge, worktree removal, or real lane lifecycle cleanup was performed for this slice yet.
+- Git/worktree snapshot: lane commit `420544f` was merged by `2af538e`; cleanup checkpoint `f23f8da` was recorded; auxiliary worktree `F:/Develop/frastructure-doc-coverage-001` was removed; branch `lane/doc-coverage-001` was deleted; `dev-state/worktree-state.md` now records active lane count `0`.
 - Current handoff evidence: `dev-state/evidence-lane-claim-latest-output-check-doc-coverage-001.md`; next PRD/evidence pair is `dev-state/prd-lane-claim-doccov-001-negative-proof.md` / `dev-state/evidence-lane-claim-doccov-001-negative-proof.md`.
 
 - `bash env/tests/test-latest-doc-negative-proof-output-check-doc-negative-proof-output-check-doc-negative-proof-output-check.sh`: PASS after doc-coverage updates, verified newest short-path helper output contract.

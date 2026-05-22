@@ -36,6 +36,15 @@ Create one pending follow-up | Queue handoff points to `dev-state/prd-lane-claim
 - `git worktree list --porcelain` - PASS; shows `F:/Develop/frastructure` on `master` and the tracked workflow lane `F:/Develop/frastructure-doc-coverage-001` on `lane/doc-coverage-001`.
 - `git status --short` - current slice files are modified or untracked before the lane commit.
 
+## Merge And Cleanup
+
+- Lane commit: `420544f test: document doc coverage output checker`.
+- Main ledger checkpoints: `f3f0098` marked the lane `ready_to_merge`, `a405e53` marked it `merging`, and `f23f8da` marked it `cleanup_pending`.
+- Merge commit: `2af538e merge: integrate doc coverage lane`.
+- Post-merge verification on `master`: focused checker PASS, normal suite PASS with 927 checks and 0 failures on serial rerun, queue negative proof PASS, lane-state consistency PASS while the lane was still active, and exactly one pending queue row remained for `dev-state/prd-lane-claim-doccov-001-negative-proof.md`.
+- Cleanup: `git worktree remove F:/Develop/frastructure-doc-coverage-001` removed the auxiliary worktree; `git branch -d lane/doc-coverage-001` deleted the merged lane branch.
+- Final ledger reset: `dev-state/worktree-state.md` records `Active lane count: 0` with the `_none_` placeholder row.
+
 ## Self-Review
 
 - PASS: `dev-state/worktree-state.md` documents the exact `doc-coverage-001` focused output checker path and avoids relying on "latest" ordering.
@@ -51,4 +60,4 @@ Create one pending follow-up | Queue handoff points to `dev-state/prd-lane-claim
 ## Residual Risks
 
 - The focused checker remains opt-in and must run serially because its delegated helper temporarily mutates `dev-state/worktree-state.md`.
-- The tracked workflow lane remains active for later integration/cleanup; this slice does not add checker or normal-suite side effects that mutate real lane lifecycle state.
+- The tracked workflow lane was merged and cleaned up; this slice does not add checker or normal-suite side effects that mutate real lane lifecycle state.
