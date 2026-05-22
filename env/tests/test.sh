@@ -1115,6 +1115,29 @@ else
     FAIL=$((FAIL + 1))
 fi
 
+# 检查 doc-coverage-001 worktree-state documentation negative proof output checker 的输出契约
+LANE_CLAIM_DOCCOV_001_NEGATIVE_PROOF_OUTPUT_CHECK="$SCRIPT_DIR/test-lane-claim-doccov-001-negative-proof-output-check.sh"
+if [[ -f "$LANE_CLAIM_DOCCOV_001_NEGATIVE_PROOF_OUTPUT_CHECK" ]]; then
+    lane_claim_doccov_001_negative_proof_output_check="$(cat "$LANE_CLAIM_DOCCOV_001_NEGATIVE_PROOF_OUTPUT_CHECK")"
+    assert_contains "$LANE_CLAIM_DOCCOV_001_NEGATIVE_PROOF_OUTPUT_CHECK" 'env/tests/test-lane-claim-doccov-001-negative-proof-output-check\.sh$' "Doc coverage 001 negative proof output check 使用固定短路径"
+    assert_contains "$lane_claim_doccov_001_negative_proof_output_check" 'test-lane-claim-doccov-001-negative-proof\.sh' "Doc coverage 001 negative proof output check 调用 helper"
+    assert_contains "$lane_claim_doccov_001_negative_proof_output_check" 'output="\$\(bash "\$HELPER_SCRIPT" 2>&1\)"' "Doc coverage 001 negative proof output check 捕获 helper 输出"
+    assert_contains "$lane_claim_doccov_001_negative_proof_output_check" 'lane_claim_doccov_001_negative_exit_status=1' "Doc coverage 001 negative proof output check 校验 negative exit status"
+    assert_contains "$lane_claim_doccov_001_negative_proof_output_check" 'lane_claim_doccov_001_negative_expected_failure_match=true' "Doc coverage 001 negative proof output check 校验 expected failure match"
+    assert_contains "$lane_claim_doccov_001_negative_proof_output_check" 'lane_claim_doccov_001_negative_restored_match=true' "Doc coverage 001 negative proof output check 校验 restored match"
+    assert_contains "$lane_claim_doccov_001_negative_proof_output_check" 'lane_claim_doccov_001_negative_post_restore_validation=pass' "Doc coverage 001 negative proof output check 校验 post-restore validation"
+    assert_contains "$lane_claim_doccov_001_negative_proof_output_check" 'test-lane-claim-doccov-001-negative-proof: PASS expected documentation failure captured; dev-state/worktree-state\.md restored' "Doc coverage 001 negative proof output check 校验 helper PASS line"
+    assert_contains "$lane_claim_doccov_001_negative_proof_output_check" 'test-lane-claim-doccov-001-negative-proof-output-check: PASS output contract verified' "Doc coverage 001 negative proof output check 输出 checker PASS line"
+    assert_not_contains "$lane_claim_doccov_001_negative_proof_output_check" 'git[[:space:]]+commit' "Doc coverage 001 negative proof output check 不创建 commit"
+    assert_not_contains "$lane_claim_doccov_001_negative_proof_output_check" 'git[[:space:]]+branch' "Doc coverage 001 negative proof output check 不创建 branch"
+    assert_not_contains "$lane_claim_doccov_001_negative_proof_output_check" 'git[[:space:]]+worktree[[:space:]]+add' "Doc coverage 001 negative proof output check 不创建 worktree"
+    assert_not_contains "$lane_claim_doccov_001_negative_proof_output_check" 'git[[:space:]]+worktree[[:space:]]+remove' "Doc coverage 001 negative proof output check 不移除 worktree"
+    assert_not_contains "$lane_claim_doccov_001_negative_proof_output_check" 'worktree-lane-claim-helper\.sh[[:space:]]+claim' "Doc coverage 001 negative proof output check 不创建 real lane claim"
+else
+    echo -e "${RED}[FAIL]${NC} Doc coverage 001 negative proof output check 存在 — missing helper: $LANE_CLAIM_DOCCOV_001_NEGATIVE_PROOF_OUTPUT_CHECK"
+    FAIL=$((FAIL + 1))
+fi
+
 # 检查 worktree/subagent 并行 lane 状态协议
 WORKTREE_STATE_DOC="$ENV_DIR/../dev-state/worktree-state.md"
 if [[ -f "$WORKTREE_STATE_DOC" ]]; then
