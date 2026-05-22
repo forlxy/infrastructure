@@ -33,7 +33,7 @@ Every active lane row must record these fields:
 
 Lane ID | Branch | Worktree path | Subagent or owner | Claimed PRD | Claimed slice | Owned files | Status | Started at | Last update | Merge target | Cleanup status
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-doccov-001-outdoc-neg-001 | lane/doccov-001-outdoc-neg-001 | F:/Develop/frastructure-doccov-001-outdoc-neg-001 | main | dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.md | lane-claim-doccov-001-output-check-doc-coverage-negative-proof | env/tests/test-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.sh, env/tests/test.sh, dev-state slice docs | worktree_created | 2026-05-23 | 2026-05-23 | master | worktree_created
+doccov-001-outdoc-neg-001 | lane/doccov-001-outdoc-neg-001 | F:/Develop/frastructure-doccov-001-outdoc-neg-001 | main | dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.md | lane-claim-doccov-001-output-check-doc-coverage-negative-proof | env/tests/test-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.sh, env/tests/test.sh, dev-state slice docs | subagent_running | 2026-05-23 | 2026-05-23 | master | worktree_created
 
 ## Claim Rules
 
