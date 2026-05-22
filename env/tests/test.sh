@@ -92,7 +92,7 @@ assert_contains "$auto_command_doc" '合并回 `master` 后再执行 `git worktr
 assert_contains "$auto_command_doc" "删除或归档 lane 状态" "Command '/auto' 要求清理 lane 状态"
 
 # 检查测试脚本自身保留 comments-only self-doc helper 结构
-test_script_structure="$(grep -v 'assert_contains' "$0")"
+test_script_structure="$(sed -n '1,140p' "$0" | grep -v 'assert_contains')"
 assert_contains "$test_script_structure" '^comment_lines\(\) \{' "Test script 定义 comment_lines helper"
 assert_contains "$test_script_structure" '^test_script_comments="\$\(comment_lines "\$0"\)"$' "Test script 使用 comment_lines 读取自身注释"
 
@@ -1300,6 +1300,19 @@ if [[ -f "$WORKTREE_STATE_DOC" ]]; then
     assert_contains "$worktree_state_doc" '^- `lane_claim_helper_latest_output_check_doc_coverage_latest_negative_output_check_doc_coverage_negative_post_restore_validation=pass`$' "Worktree state 记录 latest short output checker doc coverage latest negative proof output check doc coverage negative proof output check post-restore 字段"
     assert_contains "$worktree_state_doc" 'test-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-latest-negative-proof-output-check-doc-coverage-negative-proof: PASS expected documentation failure captured; dev-state/worktree-state\.md restored' "Worktree state 记录 latest short output checker doc coverage latest negative proof output check doc coverage negative proof output check helper PASS line"
     assert_contains "$worktree_state_doc" 'test-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-latest-negative-proof-output-check-doc-coverage-negative-proof-output-check: PASS output contract verified' "Worktree state 记录 latest short output checker doc coverage latest negative proof output check doc coverage negative proof output check PASS line"
+    assert_contains "$worktree_state_doc" '## Doc Coverage 001 Negative Proof Output Checker Documentation Coverage' "Worktree state 记录 doc-coverage-001 negative proof output checker 文档标题"
+    assert_contains "$worktree_state_doc" 'env/tests/test-lane-claim-doccov-001-negative-proof-output-check\.sh' "Worktree state 记录 doc-coverage-001 negative proof output checker 短路径"
+    assert_contains "$worktree_state_doc" 'Use `bash env/tests/test-lane-claim-doccov-001-negative-proof-output-check\.sh` as an opt-in focused runtime check' "Worktree state 说明 doc-coverage-001 negative proof output checker 是 opt-in"
+    assert_contains "$worktree_state_doc" 'exact checker path instead of relying on "latest" ordering' "Worktree state 说明 doc-coverage-001 negative proof output checker 不依赖 latest 排序"
+    assert_contains "$worktree_state_doc" 'run this checker serially from other `dev-state/worktree-state\.md` readers' "Worktree state 说明 doc-coverage-001 negative proof output checker 串行运行"
+    assert_contains "$worktree_state_doc" 'not run by `env/tests/test\.sh`' "Worktree state 说明 doc-coverage-001 negative proof output checker 不由 normal suite 运行"
+    assert_contains "$worktree_state_doc" 'normal suite reads this documentation as structure only' "Worktree state 说明 doc-coverage-001 negative proof output checker normal suite 只检查文档结构"
+    assert_contains "$worktree_state_doc" '^- `lane_claim_doccov_001_negative_exit_status=1`$' "Worktree state 记录 doc-coverage-001 negative proof output checker negative exit status 字段"
+    assert_contains "$worktree_state_doc" '^- `lane_claim_doccov_001_negative_expected_failure_match=true`$' "Worktree state 记录 doc-coverage-001 negative proof output checker expected failure 字段"
+    assert_contains "$worktree_state_doc" '^- `lane_claim_doccov_001_negative_restored_match=true`$' "Worktree state 记录 doc-coverage-001 negative proof output checker restored 字段"
+    assert_contains "$worktree_state_doc" '^- `lane_claim_doccov_001_negative_post_restore_validation=pass`$' "Worktree state 记录 doc-coverage-001 negative proof output checker post-restore 字段"
+    assert_contains "$worktree_state_doc" 'test-lane-claim-doccov-001-negative-proof: PASS expected documentation failure captured; dev-state/worktree-state\.md restored' "Worktree state 记录 doc-coverage-001 negative proof output checker helper PASS line"
+    assert_contains "$worktree_state_doc" 'test-lane-claim-doccov-001-negative-proof-output-check: PASS output contract verified' "Worktree state 记录 doc-coverage-001 negative proof output checker PASS line"
     assert_contains "$worktree_state_doc" 'commit permission is explicit' "Worktree state 保留 commit permission 限制"
 else
     echo -e "${RED}[FAIL]${NC} Worktree state 文件存在 — missing worktree state doc: $WORKTREE_STATE_DOC"
