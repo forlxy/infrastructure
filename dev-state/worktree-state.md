@@ -217,6 +217,20 @@ The checker verifies that `env/tests/test-lane-claim-helper-latest-output-check-
 
 The checker itself exits with `test-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-latest-negative-proof-output-check-doc-coverage-negative-proof-output-check: PASS output contract verified` when the output contract is intact.
 
+## Doc Coverage 001 Negative Proof Output Checker Documentation Coverage
+
+Use `bash env/tests/test-lane-claim-doccov-001-negative-proof-output-check.sh` as an opt-in focused runtime check after changing the short `doc-coverage-001` negative-proof output checker or its normal-suite assertions. This section intentionally names the exact checker path instead of relying on "latest" ordering. It is not run by `env/tests/test.sh`; the normal suite reads this documentation as structure only, so run this checker serially from other `dev-state/worktree-state.md` readers.
+
+The checker verifies that `env/tests/test-lane-claim-doccov-001-negative-proof.sh` emits:
+
+- `lane_claim_doccov_001_negative_exit_status=1`
+- `lane_claim_doccov_001_negative_expected_failure_match=true`
+- `lane_claim_doccov_001_negative_restored_match=true`
+- `lane_claim_doccov_001_negative_post_restore_validation=pass`
+- `test-lane-claim-doccov-001-negative-proof: PASS expected documentation failure captured; dev-state/worktree-state.md restored`
+
+The checker itself exits with `test-lane-claim-doccov-001-negative-proof-output-check: PASS output contract verified` when the output contract is intact.
+
 ## Recovery After Interruption
 
 On resume, read this file first, then run `bash env/tests/worktree-lane-state-consistency.sh` or manually run `git worktree list --porcelain` and compare recorded worktree paths and branches with actual Git state. For each active lane, inspect the lane evidence, branch, owned files, and last update before continuing or reclaiming it. If a lane has no matching worktree or branch, mark it `blocked` with the missing state instead of silently reusing the lane id.
