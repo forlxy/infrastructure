@@ -30,7 +30,8 @@ run_claude() {
 # 断言：输出包含模式
 assert_contains() {
     local output="$1" pattern="$2" name="$3"
-    if echo "$output" | grep -qiE "$pattern"; then
+    output="$(printf '%s' "$output" | tr -d '\r')"
+    if printf '%s\n' "$output" | grep -qiE "$pattern"; then
         echo -e "${GREEN}[PASS]${NC} $name"; PASS=$((PASS + 1))
     else
         echo -e "${RED}[FAIL]${NC} $name — 未匹配: $pattern"; FAIL=$((FAIL + 1))
@@ -40,7 +41,8 @@ assert_contains() {
 # 断言：输出不包含模式
 assert_not_contains() {
     local output="$1" pattern="$2" name="$3"
-    if echo "$output" | grep -qiE "$pattern"; then
+    output="$(printf '%s' "$output" | tr -d '\r')"
+    if printf '%s\n' "$output" | grep -qiE "$pattern"; then
         echo -e "${RED}[FAIL]${NC} $name — 不应匹配: $pattern"; FAIL=$((FAIL + 1))
     else
         echo -e "${GREEN}[PASS]${NC} $name"; PASS=$((PASS + 1))
