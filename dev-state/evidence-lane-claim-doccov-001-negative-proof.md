@@ -38,13 +38,22 @@ Create one pending follow-up | Queue handoff points to `dev-state/prd-lane-claim
 - `rg -n "\| pending \|" dev-state/work-queue.md` - PASS; exactly one pending row remains for `dev-state/prd-lane-claim-doccov-001-negative-proof-output-check.md`.
 - `git diff --check` - PASS; only line-ending normalization warnings were reported for touched Markdown files.
 
+## Merge And Cleanup
+
+- Lane commit: `0c15b3e test: add doc coverage negative proof`.
+- Main ledger checkpoints: `022d977` marked the lane `ready_to_merge`, `cf32350` marked it `merging`, and `48de4e4` marked it `cleanup_pending`.
+- Merge commit: `6cecd8e merge: integrate doccov negative proof lane`.
+- Post-merge verification on `master`: helper PASS, normal suite PASS with 947 checks and 0 failures, queue negative proof PASS, lane-state consistency PASS while the lane was still active, and exactly one pending queue row remained for `dev-state/prd-lane-claim-doccov-001-negative-proof-output-check.md`.
+- Cleanup: `git worktree remove F:/Develop/frastructure-doccov-001-neg-001` removed the auxiliary worktree; `git branch -d lane/doccov-001-neg-001` deleted the merged lane branch.
+- Final ledger reset: `dev-state/worktree-state.md` records `Active lane count: 0` with the `_none_` placeholder row.
+
 ## Self-Review
 
 - PASS: helper mutates only the intended doc-coverage-001 documentation heading and restores the file even on failure.
 - PASS: helper records stable summary fields and the final PASS line required by the PRD.
 - PASS: `env/tests/test.sh` asserts the helper as source only and does not execute it.
 - PASS: the helper and normal suite do not create commits, branches, worktrees, worktree removals, or additional real lane claims.
-- PASS: the tracked workflow lane remains real and active only for parent workflow merge/cleanup.
+- PASS: the tracked workflow lane was merged and cleaned up by the parent workflow.
 - PASS: the queue advances to exactly one pending output-check PRD for the next iteration.
 
 ## Review
