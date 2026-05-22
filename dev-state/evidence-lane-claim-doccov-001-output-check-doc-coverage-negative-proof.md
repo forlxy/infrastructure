@@ -38,6 +38,16 @@ Create one pending follow-up | Queue handoff points to `dev-state/prd-lane-claim
 - `rg -n "\| pending \|" dev-state/work-queue.md` - PASS; exactly one pending row remains for `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof-output-check.md`.
 - `git diff --check` - PASS; Git reported only line-ending normalization warnings for touched Markdown files.
 
+## Merge And Cleanup
+
+- Lane commit: `53ef53a test: add doccov output doc coverage negative proof`.
+- Main ledger checkpoints: `6a68c3f` marked the lane `ready_to_merge`, `a9ff724` marked it `merging`, and `6dd0cf8` marked it `cleanup_pending`.
+- Merge commit: `37afab0 merge: integrate doccov output doc coverage negative lane`.
+- Post-merge verification on `master`: focused helper PASS, normal suite PASS with 994 checks and 0 failures, queue negative proof PASS, lane-state consistency PASS while the lane was still active, and exactly one pending queue row remained for `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof-output-check.md`.
+- Cleanup: `git worktree remove F:/Develop/frastructure-doccov-001-outdoc-neg-001` removed the auxiliary worktree; `git branch -d lane/doccov-001-outdoc-neg-001` deleted the merged lane branch after an initial parallel deletion attempt was rejected while removal was still in progress.
+- Final ledger reset: `dev-state/worktree-state.md` records `Active lane count: 0` with the `_none_` placeholder row.
+- Final cleanup verification: focused helper PASS, normal suite PASS with 994 checks and 0 failures, queue negative proof PASS, lane-state consistency PASS with only the main worktree registered, exactly one pending queue row, no whitespace errors beyond line-ending normalization warnings, and no `lane/doccov-001-outdoc-neg-001` branch remains.
+
 ## Review
 
 - Read-only code-reviewer review returned no issues across helper restore behavior, source-only normal-suite assertions, queue/audit/evidence handoff, and absence of Git/worktree/lane-claim side effects.
@@ -50,6 +60,7 @@ Create one pending follow-up | Queue handoff points to `dev-state/prd-lane-claim
 - PASS: `env/tests/test.sh` asserts the helper as source only and does not execute it.
 - PASS: helper and normal-suite source assertions reject commits, branches, worktrees, worktree removals, and real lane claims.
 - PASS: queue advances to exactly one pending output-check PRD for the next iteration.
+- PASS: the tracked workflow lane was merged and cleaned up by the parent workflow.
 
 ## Residual Risks
 
