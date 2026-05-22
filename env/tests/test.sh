@@ -62,7 +62,7 @@ for cmd_file in "$ENV_DIR"/commands/*.md; do
     command_header="$(sed -n '1,/^---$/p' "$cmd_file")"
     assert_contains "$command_header" "^skill:" "Command '/$cmd_name' 声明 skill"
 
-    skill_ref="$(printf '%s\n' "$command_header" | awk -F': *' '/^skill:/ { print $2; exit }')"
+    skill_ref="$(printf '%s\n' "$command_header" | awk -F': *' '/^skill:/ { gsub(/\r/, "", $2); print $2; exit }')"
     if [[ -n "$skill_ref" && -f "$SKILLS_DIR/$skill_ref/SKILL.md" ]]; then
         echo -e "${GREEN}[PASS]${NC} Command '/$cmd_name' 的 skill '$skill_ref' 存在"
         PASS=$((PASS + 1))
@@ -1069,6 +1069,7 @@ if [[ -f "$WORKTREE_STATE_DOC" ]]; then
     worktree_state_doc="$(cat "$WORKTREE_STATE_DOC")"
     assert_contains "$WORKTREE_STATE_DOC" 'dev-state/worktree-state\.md$' "Worktree state 使用固定主干状态文件路径"
     assert_contains "$worktree_state_doc" "Maximum active lanes: 2" "Worktree state 记录最多 2 个 active lanes"
+    assert_contains "$worktree_state_doc" '^Maximum active lanes: 2$' "Cleanup coverage keeps maximum active lanes at 2"
     assert_contains "$worktree_state_doc" "Active lane count: [0-2]" "Worktree state 记录当前 active lane 数不超过容量"
     assert_contains "$worktree_state_doc" "Do not start a third active lane" "Worktree state 禁止第三个并行 lane"
     assert_contains "$worktree_state_doc" 'Allowed lifecycle statuses: `claimed`, `worktree_created`, `subagent_running`, `ready_to_merge`, `merging`, `cleanup_pending`, `blocked`, `archived`' "Worktree state 固定 lifecycle status 词汇表"
@@ -1214,6 +1215,21 @@ if [[ -f "$WORKTREE_STATE_DOC" ]]; then
     assert_contains "$worktree_state_doc" 'commit permission is explicit' "Worktree state 保留 commit permission 限制"
 else
     echo -e "${RED}[FAIL]${NC} Worktree state 文件存在 — missing worktree state doc: $WORKTREE_STATE_DOC"
+    FAIL=$((FAIL + 1))
+fi
+
+# Check cleanup evidence for the removed smoke worktree lane.
+CLEANUP_EVIDENCE_DOC="$ENV_DIR/../dev-state/evidence-worktree-live-smoke-lane.md"
+if [[ -f "$CLEANUP_EVIDENCE_DOC" ]]; then
+    cleanup_evidence_doc="$(cat "$CLEANUP_EVIDENCE_DOC")"
+    assert_contains "$CLEANUP_EVIDENCE_DOC" 'dev-state/evidence-worktree-live-smoke-lane\.md$' "Cleanup evidence uses fixed smoke lane evidence path"
+    assert_contains "$cleanup_evidence_doc" 'git worktree remove F:/Develop/frastructure-smoke-lane-001' "Cleanup evidence names removed smoke lane worktree path"
+    assert_contains "$cleanup_evidence_doc" 'Deleted branch lane/smoke-lane-001-worktree-live-smoke-lane' "Cleanup evidence records deleted smoke lane branch"
+    assert_contains "$cleanup_evidence_doc" "git branch --list 'lane/smoke-lane-001-worktree-live-smoke-lane'" "Cleanup evidence records smoke lane branch absence query"
+    assert_contains "$cleanup_evidence_doc" 'exit 0, no rows' "Cleanup evidence records absent smoke lane branch"
+    assert_contains "$cleanup_evidence_doc" 'dev-state/worktree-state\.md active lane count returned to 0' "Cleanup evidence records active lane count returning to 0"
+else
+    echo -e "${RED}[FAIL]${NC} Cleanup evidence file exists - missing cleanup evidence: $CLEANUP_EVIDENCE_DOC"
     FAIL=$((FAIL + 1))
 fi
 
