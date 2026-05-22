@@ -33,7 +33,7 @@ Every active lane row must record these fields:
 
 Lane ID | Branch | Worktree path | Subagent or owner | Claimed PRD | Claimed slice | Owned files | Status | Started at | Last update | Merge target | Cleanup status
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-doc-output-check-001 | lane/doc-output-check-001-latest-output-check | _none_ | worker-subagent | dev-state/prd-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-latest-negative-proof-output-check-doc-coverage-negative-proof-output-check.md | lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-latest-negative-proof-output-check-doc-coverage-negative-proof-output-check | env/tests/latest output checker, env/tests/test.sh, dev-state slice docs | claimed | 2026-05-23 | 2026-05-23 | master | not_created
+doc-output-check-001 | lane/doc-output-check-001-latest-output-check | F:/Develop/frastructure-doc-output-check-001 | worker-subagent | dev-state/prd-lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-latest-negative-proof-output-check-doc-coverage-negative-proof-output-check.md | lane-claim-helper-latest-output-check-doc-coverage-negative-proof-output-check-doc-coverage-latest-negative-proof-output-check-doc-coverage-negative-proof-output-check | env/tests/latest output checker, env/tests/test.sh, dev-state slice docs | worktree_created | 2026-05-23 | 2026-05-23 | master | worktree_created
 
 ## Claim Rules
 
