@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# ================================================================
+# session-start — 会话启动 hook
+#
+# 在 Claude Code 会话开始时自动注入 frastructure 的核心 skill
+# 让 AI 知道如何发现和使用本仓库提供的 skills、agents、commands
+# ================================================================
+
+set -euo pipefail
+
+HOOK_DIR="$(cd "$(dirname "$0")" && pwd)"
+ENV_DIR="$(dirname "$HOOK_DIR")"
+
+frontmatter_field() {
+    local file="$1" field="$2"
+    awk -F': *' -v key="$field" '$1 == key { print $2; exit }' "$file"
+}
+
+append_skill_index() {
+    local skill_file skill_dir skill_name skill_description
+    for skill_file in "$ENV_DIR"/skills/*/SKILL.md; do
+        [[ -f "$skill_file" ]] || continue
+        skill_dir="$(basename "$(dirname "$skill_file")")"
+        skill_name="$(frontmatter_field "$skill_file" "name")"
+        skill_description="$(frontmatter_field "$skill_file" "description")"
+        [[ -n "$skill_name" ]] || skill_name="$skill_dir"
+        printf -- "- %s: %s\n" "$skill_name" "$skill_description"
+    done
+}
+
+append_command_index() {
+    local command_file command_name command_description command_skill
+    for command_file in "$ENV_DIR"/commands/*.md; do
+        [[ -f "$command_file" ]] || continue
+        command_name="$(basename "$command_file" .md)"
+        command_description="$(frontmatter_field "$command_file" "description")"
+        command_skill="$(frontmatter_field "$command_file" "skill")"
+        printf -- "- /%s -> %s: %s\n" "$command_name" "$command_skill" "$command_description"
+    done
+}
+
+append_agent_index() {
+    local agent_file agent_name agent_description
+    for agent_file in "$ENV_DIR"/agents/*.md; do
+        [[ -f "$agent_file" ]] || continue
+        agent_name="$(frontmatter_field "$agent_file" "name")"
+        agent_description="$(frontmatter_field "$agent_file" "description")"
+        [[ -n "$agent_name" ]] || agent_name="$(basename "$agent_file" .md)"
+        printf -- "- %s: %s\n" "$agent_name" "$agent_description"
+    done
+}
+
+SKILL_CONTENT="$(
+    cat << 'ENDTEXT'
+Frastructure capabilities are available in this repository. Load full SKILL.md, command, or agent files only when the task needs them.
+
+## Skills
+ENDTEXT
+    append_skill_index
+    cat << 'ENDTEXT'
+
+## Commands
+ENDTEXT
+    append_command_index
+    cat << 'ENDTEXT'
+
+## Agents
+ENDTEXT
+    append_agent_index
+)"
+
+# JSON 转义（纯 bash，避免依赖 python）
+json_escape() {
+    local s="$1"
+    s=${s//\\/\\\\}
+    s=${s//\"/\\\"}
+    s=${s//$'\n'/\\n}
+    s=${s//$'\r'/}
+    s=${s//$'\t'/\\t}
+    printf '%s' "$s"
+}
+
+ESCAPED_CONTENT="\"$(json_escape "$SKILL_CONTENT")\""
+
+# 输出 additionalContext 供 Claude Code 消费
+cat << ENDJSON
+{
+  "additionalContext": [
+    {
+      "title": "frastructure capability index",
+      "content": $ESCAPED_CONTENT
+    }
+  ]
+}
+ENDJSON

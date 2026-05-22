@@ -1,0 +1,6 @@
+# Polyglot hook runner 必须保持 LF 换行，否则 cmd.exe 解析会出问题
+env/hooks/run-hook.cmd eol=lf
+env/hooks/session-start eol=lf
+
+# Shell 脚本统一 LF
+*.sh eol=lf
