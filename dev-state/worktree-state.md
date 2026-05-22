@@ -33,7 +33,7 @@ Every active lane row must record these fields:
 
 Lane ID | Branch | Worktree path | Subagent or owner | Claimed PRD | Claimed slice | Owned files | Status | Started at | Last update | Merge target | Cleanup status
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-cleanup-coverage-001 | lane/cleanup-coverage-001-worktree-cleanup-evidence-coverage | F:/Develop/frastructure-cleanup-coverage-001 | worker-subagent | dev-state/prd-worktree-cleanup-evidence-coverage.md | worktree-cleanup-evidence-coverage | env/tests/test.sh, dev-state/proposal-worktree-cleanup-evidence-coverage.md, dev-state/evidence-worktree-cleanup-evidence-coverage.md | worktree_created | 2026-05-23 | 2026-05-23 | master | worktree_created
+cleanup-coverage-001 | lane/cleanup-coverage-001-worktree-cleanup-evidence-coverage | F:/Develop/frastructure-cleanup-coverage-001 | worker-subagent | dev-state/prd-worktree-cleanup-evidence-coverage.md | worktree-cleanup-evidence-coverage | env/tests/test.sh, dev-state/proposal-worktree-cleanup-evidence-coverage.md, dev-state/evidence-worktree-cleanup-evidence-coverage.md | subagent_running | 2026-05-23 | 2026-05-23 | master | worktree_created
 
 ## Claim Rules
 
