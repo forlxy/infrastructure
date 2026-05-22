@@ -37,7 +37,13 @@ Create one pending follow-up | Queue handoff points to `dev-state/prd-lane-claim
 
 ## Merge And Cleanup
 
-- Auxiliary lane verification is complete. Lane commit, merge-back, and cleanup are lifecycle steps to record after this verified work is committed and merged to `master`.
+- Lane commit: `5704699 test: document doccov output check`.
+- Main ledger checkpoints: `c847e75` marked the lane `ready_to_merge`, `6d6e56c` marked it `merging`, and `10b9a60` marked it `cleanup_pending`.
+- Merge commit: `604c399 merge: integrate doccov output doc coverage lane`.
+- Post-merge verification on `master`: focused checker PASS, normal suite PASS with 974 checks and 0 failures, queue negative proof PASS, lane-state consistency PASS while the lane was still active, and exactly one pending queue row remained for `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.md`.
+- Cleanup: `git worktree remove F:/Develop/frastructure-doccov-001-outdoc-001` removed the auxiliary worktree; `git branch -d lane/doccov-001-outdoc-001` deleted the merged lane branch.
+- Final ledger reset: `dev-state/worktree-state.md` records `Active lane count: 0` with the `_none_` placeholder row.
+- Final cleanup verification: focused checker PASS, normal suite PASS with 974 checks and 0 failures, queue negative proof PASS, lane-state consistency PASS with one main worktree, exactly one pending queue row, no whitespace errors, and no `lane/doccov-001-outdoc-001` branch.
 
 ## Self-Review
 
