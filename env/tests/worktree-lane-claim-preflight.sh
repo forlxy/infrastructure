@@ -13,7 +13,10 @@ field_value() {
     local field_name="$1"
     awk -F= -v key="$field_name" '
         $1 == key {
-            print substr($0, length(key) + 2)
+            value = substr($0, length(key) + 2)
+            gsub(/\r$/, "", value)
+            gsub(/^[ \t]+|[ \t]+$/, "", value)
+            print value
             found = 1
             exit
         }
@@ -30,7 +33,10 @@ declared_value_from_state() {
     local file="$2"
     awk -F': *' -v key="$label" '
         $1 == key {
-            print $2
+            value = $2
+            gsub(/\r$/, "", value)
+            gsub(/^[ \t]+|[ \t]+$/, "", value)
+            print value
             found = 1
             exit
         }

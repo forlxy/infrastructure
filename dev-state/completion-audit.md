@@ -18,9 +18,18 @@ Use `$dev-workflow` | `dev-state/project-goal.md`, `dev-state/work-queue.md`, PR
 Persistent loop rule | `env/skills/workflow-orchestrator/SKILL.md`, `env/commands/auto.md`, `env/tests/test.sh`
 Next requirement per iteration | Queue rows link each verified slice to the next PRD; current next PRD is `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof-output-check.md`
 Verified slices | Evidence files for command-skill coverage through the current verified slice, including `dev-state/evidence-lane-claim-doccov-001-output-check-doc-coverage-negative-proof.md`
-Run tests | Latest auxiliary-lane verification for the lane claim doc-coverage-001 output-check documentation coverage negative-proof slice: focused helper PASS, normal suite PASS with 994 checks and 0 failures, queue negative proof PASS, lane-state consistency PASS, exactly one pending queue row
+Run tests | Latest workflow unblocker verification: preflight PASS with remaining capacity 2, lane-claim helper proof PASS, preflight capacity negative proof PASS, normal suite PASS with 996 checks and 0 failures, queue negative proof PASS, lane-state consistency PASS, exactly one pending queue row
 Intentional pending work | `dev-state/work-queue.md` has exactly one `pending` row for the next iteration; this is not a blocker or incomplete current work
 Current handoff | Next iteration must start from `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof-output-check.md`
+
+## Latest Iteration: 2026-05-23 Worktree Lane Claim Preflight CRLF Unblock
+
+- Selected task: workflow-quality unblocker found while claiming `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof-output-check.md`.
+- Completed slice: `env/tests/worktree-lane-claim-preflight.sh` now strips CRLF and surrounding whitespace from parsed numeric values before unsigned-integer checks; `env/tests/test.sh` has source assertions for that cleanup.
+- Evidence: `dev-state/evidence-worktree-lane-claim-preflight-crlf-unblock.md`.
+- Review: self-review confirmed the fix is parsing-only, keeps preflight read-only, and does not alter capacity policy.
+- Verification: preflight helper reported remaining capacity 2; temp-ledger claim/release proof passed; preflight capacity negative proof passed; normal suite passed with 996 checks and 0 failures; queue negative proof passed; lane-state consistency passed; exactly one pending row remains.
+- Next PRD: `dev-state/prd-lane-claim-doccov-001-output-check-doc-coverage-negative-proof-output-check.md`.
 
 ## Verified Iterations
 

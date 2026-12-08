@@ -370,6 +370,8 @@ if [[ -f "$WORKTREE_LANE_CLAIM_PREFLIGHT_HELPER" ]]; then
     assert_contains "$worktree_lane_claim_preflight_helper" 'consistency_check_status=' "Worktree lane claim preflight helper 输出 consistency 状态"
     assert_contains "$worktree_lane_claim_preflight_helper" 'declared_active_lane_count=' "Worktree lane claim preflight helper 输出 active lane count"
     assert_contains "$worktree_lane_claim_preflight_helper" 'maximum_active_lanes=' "Worktree lane claim preflight helper 输出最大 lane 数"
+    assert_contains "$worktree_lane_claim_preflight_helper" 'gsub\(/\\r\$/, "", value\)' "Worktree lane claim preflight helper 清理 CRLF 数值"
+    assert_contains "$worktree_lane_claim_preflight_helper" 'gsub\(/\^\[ \\t\]\+\|\[ \\t\]\+\$/, "", value\)' "Worktree lane claim preflight helper trim 数值"
     assert_contains "$worktree_lane_claim_preflight_helper" 'remaining_lane_capacity=' "Worktree lane claim preflight helper 输出剩余容量"
     assert_contains "$worktree_lane_claim_preflight_helper" 'subagent_only_lane_claim_ready=' "Worktree lane claim preflight helper 输出 subagent-only claim readiness"
     assert_contains "$worktree_lane_claim_preflight_helper" 'git_worktree_lane_claim_ready=' "Worktree lane claim preflight helper 输出 Git worktree claim readiness"
